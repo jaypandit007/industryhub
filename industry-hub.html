@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industry Hub — Industrial Marketplace, Ahmedabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   CSS VARIABLES & RESET
+============================ */
+:root {
+  --blue: #1a6ef5;
+  --blue-light: #e8f0fe;
+  --blue-dark: #0f4bc4;
+  --ink: #0a0d14;
+  --ink-2: #2d3243;
+  --ink-3: #5a607a;
+  --ink-4: #8892a8;
+  --surface: #ffffff;
+  --surface-2: #f5f6f9;
+  --surface-3: #eef0f5;
+  --border: #e2e5ed;
+  --border-2: #d0d5e3;
+  --success: #16a34a;
+  --warning: #d97706;
+  --shadow-sm: 0 1px 3px rgba(10,13,20,0.06), 0 1px 2px rgba(10,13,20,0.04);
+  --shadow-md: 0 4px 16px rgba(10,13,20,0.08), 0 2px 6px rgba(10,13,20,0.05);
+  --shadow-lg: 0 12px 40px rgba(10,13,20,0.10), 0 4px 12px rgba(10,13,20,0.06);
+  --shadow-xl: 0 24px 64px rgba(10,13,20,0.12), 0 8px 24px rgba(10,13,20,0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-h: 68px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+ul { list-style: none; }
+
+/* ============================
+   UTILITY
+============================ */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+.section-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  font-size: 17px;
+  color: var(--ink-3);
+  margin-top: 12px;
+  max-width: 520px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-green { background: #dcfce7; color: #16a34a; }
+.badge-orange { background: #fef3c7; color: #d97706; }
+
+/* ============================
+   HEADER / NAV
+============================ */
+#site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.80);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(226,229,237,0.7);
+  transition: box-shadow var(--transition), background var(--transition);
+}
+#site-header.scrolled {
+  background: rgba(255,255,255,0.94);
+  box-shadow: var(--shadow-sm);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 34px; height: 34px;
+  background: var(--ink);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2.5px solid white;
+  border-radius: 4px;
+  transform: rotate(12deg);
+}
+.logo-mark::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--blue);
+  border-radius: 2px;
+  top: 6px; right: 6px;
+}
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.logo-text span { color: var(--blue); }
+
+.nav-search {
+  flex: 1;
+  max-width: 440px;
+  margin: 0 auto;
+  position: relative;
+}
+.nav-search input {
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 0 42px 0 18px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--surface-2);
+  transition: all var(--transition);
+  outline: none;
+}
+.nav-search input::placeholder { color: var(--ink-4); }
+.nav-search input:focus {
+  border-color: var(--blue);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,110,245,0.10);
+}
+.nav-search-icon {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-4);
+  pointer-events: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.btn-ghost {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 100px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--ink-2); background: var(--surface-2); }
+.btn-primary {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 100px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: white;
+  background: var(--blue);
+  transition: all var(--transition);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(26,110,245,0.25);
+}
+.btn-primary:hover { background: var(--blue-dark); box-shadow: 0 4px 14px rgba(26,110,245,0.35); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.cart-btn {
+  width: 36px; height: 36px;
+  border-radius: 100px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border);
+  color: var(--ink-2);
+  transition: all var(--transition);
+  position: relative;
+}
+.cart-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.cart-badge {
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 16px; height: 16px;
+  background: var(--blue);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid white;
+}
+
+/* ============================
+   HERO SECTION
+============================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface);
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 65% 45%, rgba(26,110,245,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(26,110,245,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(210,215,228,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210,215,228,0.3) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 80% at 60% 40%, black 20%, transparent 75%);
+  pointer-events: none;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  background: var(--blue-light);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 28px;
+  letter-spacing: 0.01em;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.8); }
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+.hero-title .accent { color: var(--blue); }
+.hero-desc {
+  font-size: 17px;
+  color: var(--ink-3);
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: 40px;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-hero-primary {
+  height: 50px;
+  padding: 0 28px;
+  background: var(--ink);
+  color: white;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: all var(--transition);
+  box-shadow: 0 4px 20px rgba(10,13,20,0.2);
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-hero-primary:hover { background: var(--blue); box-shadow: 0 6px 24px rgba(26,110,245,0.35); transform: translateY(-2px); }
+.btn-hero-secondary {
+  height: 50px;
+  padding: 0 28px;
+  border: 1.5px solid var(--border-2);
+  color: var(--ink-2);
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 8px;
+}
+.btn-hero-secondary:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
+.hero-trust {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.hero-trust-icon { color: var(--success); font-size: 15px; }
+.hero-trust-sep { width: 1px; height: 18px; background: var(--border); }
+
+/* Hero Right — Floating Cards */
+.hero-visual {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-card-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.hcard {
+  position: absolute;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  animation: float linear infinite;
+}
+.hcard-main {
+  width: 220px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: float 6s ease-in-out infinite;
+  z-index: 3;
+}
+.hcard-a {
+  width: 170px;
+  top: 8%; right: 8%;
+  animation: float 5s ease-in-out infinite;
+  animation-delay: -1.5s;
+  z-index: 2;
+}
+.hcard-b {
+  width: 160px;
+  bottom: 12%; left: 5%;
+  animation: float 7s ease-in-out infinite;
+  animation-delay: -3s;
+  z-index: 2;
+}
+.hcard-c {
+  width: 150px;
+  top: 18%; left: 2%;
+  animation: float 5.5s ease-in-out infinite;
+  animation-delay: -0.8s;
+  z-index: 1;
+}
+.hcard-d {
+  width: 155px;
+  bottom: 8%; right: 5%;
+  animation: float 6.5s ease-in-out infinite;
+  animation-delay: -2s;
+  z-index: 1;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+.hcard-main { animation-name: floatmain; }
+@keyframes floatmain {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-14px); }
+}
+.hcard-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  background: var(--surface-3);
+}
+.hcard-main .hcard-img { height: 150px; }
+.hcard-body { padding: 14px; }
+.hcard-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
+.hcard-meta { font-size: 11px; color: var(--ink-4); margin-bottom: 10px; }
+.hcard-price { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.hcard-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.hcard-tag {
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+.hcard-tag.blue { background: var(--blue-light); color: var(--blue); }
+.hcard-stars { color: #f59e0b; font-size: 11px; margin-bottom: 6px; }
+.hcard-rfq {
+  width: 100%;
+  height: 30px;
+  background: var(--blue);
+  color: white;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: all var(--transition);
+}
+.hcard-rfq:hover { background: var(--blue-dark); }
+
+/* ============================
+   AREA FILTER
+============================ */
+#area-filter {
+  background: var(--surface-2);
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.area-filter-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.area-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.area-pill {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 100px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  border: 1.5px solid var(--border);
+  background: white;
+  transition: all var(--transition);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
+.area-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.area-pill.active { border-color: var(--blue); background: var(--blue); color: white; }
+.area-pill svg { width: 12px; height: 12px; }
+
+/* ============================
+   CATEGORIES SECTION
+============================ */
+#categories { background: var(--surface); }
+.categories-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.view-all-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap var(--transition);
+}
+.view-all-link:hover { gap: 9px; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.cat-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  cursor: pointer;
+  position: relative;
+  group: true;
+}
+.cat-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: rgba(26,110,245,0.2);
+}
+.cat-img-wrap {
+  height: 160px;
+  overflow: hidden;
+  background: var(--surface-3);
+  position: relative;
+}
+.cat-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.cat-card:hover .cat-img-wrap img { transform: scale(1.07); }
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,13,20,0.35) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.cat-card:hover .cat-overlay { opacity: 1; }
+.cat-body { padding: 18px 20px 20px; }
+.cat-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 5px; }
+.cat-count { font-size: 12.5px; color: var(--ink-4); margin-bottom: 14px; }
+.cat-explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cat-explore-text { font-size: 13px; font-weight: 600; color: var(--blue); }
+.cat-arrow {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue);
+  transition: all var(--transition);
+}
+.cat-card:hover .cat-arrow { background: var(--blue); color: white; }
+
+/* ============================
+   FEATURED PRODUCTS
+============================ */
+#featured { background: var(--surface-2); }
+.featured-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+.slider-controls { display: flex; gap: 10px; }
+.slider-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.slider-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.slider-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.products-track-wrap { overflow: hidden; }
+.products-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.product-card {
+  flex: 0 0 calc(25% - 15px);
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  position: relative;
+}
+.product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: rgba(26,110,245,0.18); }
+.product-img-wrap { height: 180px; overflow: hidden; background: var(--surface-3); position: relative; }
+.product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+.product-card:hover .product-img-wrap img { transform: scale(1.05); }
+.product-badges {
+  position: absolute; top: 12px; left: 12px;
+  display: flex; gap: 5px; flex-direction: column;
+}
+.product-body { padding: 18px 18px 20px; }
+.product-brand { font-size: 11px; font-weight: 600; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+.product-name { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 6px; }
+.product-spec { font-size: 12px; color: var(--ink-4); margin-bottom: 10px; line-height: 1.5; }
+.product-stars { color: #f59e0b; font-size: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+.product-stars span { font-size: 12px; color: var(--ink-4); font-weight: 500; }
+.product-actions { display: flex; gap: 8px; }
+.btn-rfq {
+  flex: 1;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--blue);
+  color: white;
+  transition: all var(--transition);
+  box-shadow: 0 2px 8px rgba(26,110,245,0.2);
+}
+.btn-rfq:hover { background: var(--blue-dark); }
+.btn-buy {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--ink-2);
+  transition: all var(--transition);
+}
+.btn-buy:hover { border-color: var(--ink-2); background: var(--surface-2); }
+
+/* ============================
+   VENDORS SECTION
+============================ */
+#vendors { background: var(--surface); }
+.vendors-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.vendors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.vendor-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: white;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.vendor-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: rgba(26,110,245,0.2); }
+.vendor-logo-wrap {
+  width: 60px; height: 60px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-3);
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -0.03em;
+}
+.vendor-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 4px; }
+.vendor-area { font-size: 12.5px; color: var(--ink-4); margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+.vendor-specialty { font-size: 13px; color: var(--ink-3); margin-bottom: 14px; line-height: 1.5; }
+.vendor-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.vendor-stars { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-3); }
+.vendor-stars .stars { color: #f59e0b; font-size: 12px; }
+.btn-vendor {
+  width: 100%; height: 38px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1.5px solid var(--border-2);
+  color: var(--ink-2);
+  transition: all var(--transition);
+  letter-spacing: -0.01em;
+}
+.btn-vendor:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+/* ============================
+   WHY CHOOSE US
+============================ */
+#why { background: var(--surface-2); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.why-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+.why-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: rgba(26,110,245,0.18); }
+.why-icon {
+  width: 50px; height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+.why-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 10px; }
+.why-desc { font-size: 14px; color: var(--ink-3); line-height: 1.65; }
+
+/* ============================
+   STATS SECTION
+============================ */
+#stats {
+  background: var(--ink);
+  padding: 80px 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+.stat-item::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.stat-item:last-child::after { display: none; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-number .stat-accent { color: var(--blue); }
+.stat-label { font-size: 14px; color: rgba(255,255,255,0.45); font-weight: 500; letter-spacing: 0.02em; }
+
+/* ============================
+   RFQ MODAL
+============================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,13,20,0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: white;
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 520px;
+  padding: 40px;
+  box-shadow: var(--shadow-xl);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
+  opacity: 0;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal-box { transform: translateY(0) scale(1); opacity: 1; }
+.modal-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-3);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.modal-close:hover { background: var(--surface-3); color: var(--ink); }
+.modal-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; margin-bottom: 6px; }
+.modal-sub { font-size: 14px; color: var(--ink-3); margin-bottom: 32px; }
+.form-row { margin-bottom: 18px; }
+.form-label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; display: block; letter-spacing: 0.02em; }
+.form-input {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface-2);
+  transition: all var(--transition);
+  outline: none;
+}
+.form-input:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px rgba(26,110,245,0.10); }
+.form-input::placeholder { color: var(--ink-4); }
+.form-textarea {
+  width: 100%;
+  min-height: 90px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface-2);
+  transition: all var(--transition);
+  outline: none;
+  resize: vertical;
+}
+.form-textarea:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px rgba(26,110,245,0.10); }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.upload-btn {
+  width: 100%;
+  height: 44px;
+  border: 1.5px dashed var(--border-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.upload-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.btn-submit {
+  width: 100%;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--blue);
+  color: white;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 24px;
+  transition: all var(--transition);
+  box-shadow: 0 4px 16px rgba(26,110,245,0.3);
+}
+.btn-submit:hover { background: var(--blue-dark); box-shadow: 0 6px 24px rgba(26,110,245,0.4); transform: translateY(-1px); }
+.modal-note { font-size: 12px; color: var(--ink-4); text-align: center; margin-top: 14px; }
+
+/* ============================
+   FOOTER
+============================ */
+#footer {
+  background: var(--ink);
+  padding: 72px 0 36px;
+  color: rgba(255,255,255,0.55);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 36px;
+}
+.footer-brand .logo-mark { background: rgba(255,255,255,0.08); }
+.footer-brand .logo-text { color: white; }
+.footer-tagline { font-size: 14px; color: rgba(255,255,255,0.45); margin-top: 14px; line-height: 1.65; max-width: 260px; }
+.footer-social { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.social-btn:hover { background: var(--blue); color: white; border-color: var(--blue); }
+.footer-col-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 20px; }
+.footer-links { display: flex; flex-direction: column; gap: 11px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+.footer-links a:hover { color: white; }
+.footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 14px; }
+.footer-contact-item-icon { color: var(--blue); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-copy { font-size: 13px; }
+.footer-belt { font-size: 12px; color: rgba(255,255,255,0.3); }
+.footer-ind-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(26,110,245,0.15);
+  border-radius: 100px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(26,110,245,0.2);
+}
+
+/* ============================
+   SCROLL ANIMATIONS
+============================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.18s; }
+.reveal-delay-3 { transition-delay: 0.26s; }
+.reveal-delay-4 { transition-delay: 0.34s; }
+.reveal-delay-5 { transition-delay: 0.42s; }
+.reveal-delay-6 { transition-delay: 0.50s; }
+
+/* ============================
+   TOAST NOTIFICATION
+============================ */
+.toast {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  background: var(--ink);
+  color: white;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xl);
+  z-index: 3000;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex; align-items: center; gap: 10px;
+  max-width: 340px;
+}
+.toast.show { opacity: 1; transform: translateY(0); pointer-events: all; }
+.toast-icon { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ============================
+     HEADER / NAVIGATION
+============================ -->
+<header id="site-header">
+  <nav class="nav-inner">
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">Industry<span>Hub</span></span>
+    </a>
+
+    <!-- Search -->
+    <div class="nav-search">
+      <input type="text" placeholder="Search Industrial Parts, Brands, Categories...">
+      <span class="nav-search-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <button class="btn-ghost">Vendor Login</button>
+      <button class="btn-ghost">Customer Login</button>
+      <button class="btn-primary" id="rfq-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:5px">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        Request Quote
+      </button>
+      <button class="cart-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-badge">3</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============================
+     HERO SECTION
+============================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <!-- Left Copy -->
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Ahmedabad's #1 Industrial B2B Marketplace
+      </div>
+      <h1 class="hero-title">
+        Industrial<br>
+        Buying<br>
+        <span class="accent">Reimagined.</span>
+      </h1>
+      <p class="hero-desc">
+        Connect with verified suppliers across Vatva, Naroda, Odhav and Kathwada. Source parts, request quotes, and streamline your procurement — all in one place.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero-primary">
+          Explore Products
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-hero-secondary" id="rfq-hero-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Request Quote
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">✓</span>
+          500+ Verified Vendors
+        </div>
+        <div class="hero-trust-sep"></div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">✓</span>
+          MOQ Flexible
+        </div>
+        <div class="hero-trust-sep"></div>
+        <div class="hero-trust-item">
+          <span class="hero-trust-icon">✓</span>
+          Same-Day RFQ
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Visual — Floating Product Cards -->
+    <div class="hero-visual">
+      <div class="hero-card-grid">
+        <!-- Main card -->
+        <div class="hcard hcard-main">
+          <img class="hcard-img" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=250&fit=crop" alt="Servo Motor">
+          <div class="hcard-body">
+            <div class="hcard-name">AC Servo Motor 2kW</div>
+            <div class="hcard-meta">Siemens · SIMOTICS Series</div>
+            <div class="hcard-stars">★★★★★</div>
+            <div class="hcard-price">₹ 18,500</div>
+            <div class="hcard-badges">
+              <span class="hcard-tag blue">MOQ: 1 Unit</span>
+              <span class="hcard-tag">Delivery Available</span>
+            </div>
+            <button class="hcard-rfq">Request Quote</button>
+          </div>
+        </div>
+        <!-- Card A -->
+        <div class="hcard hcard-a">
+          <img class="hcard-img" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="CNC Tool">
+          <div class="hcard-body">
+            <div class="hcard-name">Carbide End Mill</div>
+            <div class="hcard-meta">Kennametal</div>
+            <div class="hcard-stars">★★★★☆</div>
+            <div class="hcard-badges">
+              <span class="hcard-tag blue">MOQ: 5 pcs</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card B -->
+        <div class="hcard hcard-b">
+          <img class="hcard-img" src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=300&h=200&fit=crop" alt="Bearings">
+          <div class="hcard-body">
+            <div class="hcard-name">Deep Groove Bearing</div>
+            <div class="hcard-meta">SKF · 6205-2RS</div>
+            <div class="hcard-stars">★★★★★</div>
+            <div class="hcard-badges">
+              <span class="hcard-tag blue">MOQ: 10 pcs</span>
+            </div>
+          </div>
+        </div>
+        <!-- Card C -->
+        <div class="hcard hcard-c">
+          <img class="hcard-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=180&fit=crop" alt="Pneumatic">
+          <div class="hcard-body">
+            <div class="hcard-name">Pneumatic Cylinder</div>
+            <div class="hcard-meta">SMC</div>
+            <div class="hcard-badges"><span class="hcard-tag blue">In Stock</span></div>
+          </div>
+        </div>
+        <!-- Card D -->
+        <div class="hcard hcard-d">
+          <img class="hcard-img" src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=300&h=180&fit=crop" alt="Linear Rail">
+          <div class="hcard-body">
+            <div class="hcard-name">Linear Guide Rail</div>
+            <div class="hcard-meta">HIWIN · HGR20</div>
+            <div class="hcard-badges"><span class="hcard-tag blue">RFQ Ready</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     INDUSTRIAL AREA FILTER
+============================ -->
+<section id="area-filter">
+  <div class="container">
+    <div class="area-filter-inner">
+      <span class="area-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Industrial Zone
+      </span>
+      <button class="area-pill active">All Areas</button>
+      <button class="area-pill">Vatva</button>
+      <button class="area-pill">Kathwada</button>
+      <button class="area-pill">Naroda</button>
+      <button class="area-pill">Odhav</button>
+      <button class="area-pill">Changodar</button>
+      <button class="area-pill">Sanand</button>
+      <button class="area-pill">Bavla</button>
+      <button class="area-pill">Ramol</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CATEGORIES SECTION
+============================ -->
+<section id="categories" class="section">
+  <div class="container">
+    <div class="categories-header">
+      <div>
+        <div class="section-label">Browse by Category</div>
+        <h2 class="section-title">Shop Industrial<br>Categories</h2>
+      </div>
+      <a href="#" class="view-all-link">
+        View All Categories
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="cat-grid">
+      <!-- Category Cards -->
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" alt="Pneumatics">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Pneumatics</div>
+          <div class="cat-count">1,240+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-1">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=250&fit=crop" alt="Motors">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Motors & Drives</div>
+          <div class="cat-count">860+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-2">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1569154941061-e231b4aa8ebb?w=400&h=250&fit=crop" alt="Fasteners">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Fasteners & Hardware</div>
+          <div class="cat-count">4,200+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-3">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=250&fit=crop" alt="CNC Tools">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">CNC Cutting Tools</div>
+          <div class="cat-count">2,180+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=400&h=250&fit=crop" alt="Bearings">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Bearings & Linear</div>
+          <div class="cat-count">3,400+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-1">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=250&fit=crop" alt="Automation">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Automation & Robotics</div>
+          <div class="cat-count">640+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-2">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=250&fit=crop" alt="Sensors">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Sensors & Instrumentation</div>
+          <div class="cat-count">980+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card reveal reveal-delay-3">
+        <div class="cat-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565437347416-c9abb57cfd87?w=400&h=250&fit=crop" alt="Packaging">
+          <div class="cat-overlay"></div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">Packaging Machinery</div>
+          <div class="cat-count">320+ Products</div>
+          <div class="cat-explore">
+            <span class="cat-explore-text">Explore</span>
+            <span class="cat-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FEATURED PRODUCTS (SLIDER)
+============================ -->
+<section id="featured" class="section">
+  <div class="container">
+    <div class="featured-header">
+      <div>
+        <div class="section-label">Handpicked Selection</div>
+        <h2 class="section-title reveal">Featured Products</h2>
+        <p class="section-sub reveal reveal-delay-1">Top-rated industrial parts from verified Ahmedabad suppliers.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <a href="#" class="view-all-link">View All</a>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prev-btn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="slider-btn" id="next-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="products-track-wrap">
+      <div class="products-track" id="products-track">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=280&fit=crop" alt="Linear Rail">
+            <div class="product-badges">
+              <span class="badge badge-green">✓ In Stock</span>
+              <span class="badge badge-blue">MOQ: 1m</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">HIWIN</div>
+            <div class="product-name">Linear Guide Rail HGR20</div>
+            <div class="product-spec">Width: 20mm · Length: 300–2000mm · Class P</div>
+            <div class="product-stars">★★★★★ <span>(48 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=280&fit=crop" alt="Ball Screw">
+            <div class="product-badges">
+              <span class="badge badge-green">✓ In Stock</span>
+              <span class="badge badge-orange">Best Seller</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">THK</div>
+            <div class="product-name">Ball Screw Assembly BSS1205</div>
+            <div class="product-spec">Dia: 12mm · Lead: 5mm · C7 Grade</div>
+            <div class="product-stars">★★★★☆ <span>(31 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=280&fit=crop" alt="Servo Motor">
+            <div class="product-badges">
+              <span class="badge badge-blue">MOQ: 1 unit</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Siemens</div>
+            <div class="product-name">AC Servo Motor 1.5kW</div>
+            <div class="product-spec">1500W · 3000 RPM · IP65 · Flange 90</div>
+            <div class="product-stars">★★★★★ <span>(72 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=280&fit=crop" alt="End Mill">
+            <div class="product-badges">
+              <span class="badge badge-green">✓ In Stock</span>
+              <span class="badge badge-blue">MOQ: 5 pcs</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Kennametal</div>
+            <div class="product-name">Carbide End Mill 4-Flute</div>
+            <div class="product-spec">Dia: 6–20mm · TiAlN Coated · HRC 65</div>
+            <div class="product-stars">★★★★★ <span>(56 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?w=400&h=280&fit=crop" alt="Bearings">
+            <div class="product-badges">
+              <span class="badge badge-green">✓ In Stock</span>
+              <span class="badge badge-blue">MOQ: 10 pcs</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">SKF</div>
+            <div class="product-name">Deep Groove Ball Bearing</div>
+            <div class="product-spec">6205-2RS · ID: 25mm · OD: 52mm</div>
+            <div class="product-stars">★★★★☆ <span>(89 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Product 6 -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=280&fit=crop" alt="PLC">
+            <div class="product-badges">
+              <span class="badge badge-blue">MOQ: 1 unit</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Mitsubishi</div>
+            <div class="product-name">FX3G Series PLC Module</div>
+            <div class="product-spec">24 I/O · RS-485 · Ethernet Option</div>
+            <div class="product-stars">★★★★★ <span>(34 reviews)</span></div>
+            <div class="product-actions">
+              <button class="btn-rfq rfq-trigger">Get Quote</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     POPULAR VENDORS
+============================ -->
+<section id="vendors" class="section">
+  <div class="container">
+    <div class="vendors-header">
+      <div>
+        <div class="section-label">Verified Suppliers</div>
+        <h2 class="section-title reveal">Popular Vendors</h2>
+        <p class="section-sub reveal reveal-delay-1">Trusted industrial suppliers from Ahmedabad's biggest manufacturing zones.</p>
+      </div>
+      <a href="#" class="view-all-link">All Vendors →</a>
+    </div>
+    <div class="vendors-grid">
+      <!-- Vendor 1 -->
+      <div class="vendor-card reveal">
+        <div class="vendor-logo-wrap">AF</div>
+        <div class="vendor-name">A-One Fasteners</div>
+        <div class="vendor-area">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Vatva, Ahmedabad
+        </div>
+        <div class="vendor-specialty">Bolts, Nuts, Screws, Hex Fasteners, Anchor Bolts, Stainless Grade Hardware</div>
+        <div class="vendor-meta">
+          <span class="badge badge-blue">✓ Verified</span>
+          <span class="badge badge-green">↗ Delivery</span>
+        </div>
+        <div class="vendor-stars">
+          <span class="stars">★★★★★</span>
+          <span>4.8 · 120 reviews</span>
+        </div>
+        <button class="btn-vendor">Visit Vendor →</button>
+      </div>
+      <!-- Vendor 2 -->
+      <div class="vendor-card reveal reveal-delay-1">
+        <div class="vendor-logo-wrap" style="color:#0f4bc4">PM</div>
+        <div class="vendor-name">Precision Motion Tech</div>
+        <div class="vendor-area">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Naroda, Ahmedabad
+        </div>
+        <div class="vendor-specialty">Linear Rails, Ball Screws, CNC Components, Precision Shafts & Couplings</div>
+        <div class="vendor-meta">
+          <span class="badge badge-blue">✓ Verified</span>
+          <span class="badge badge-green">↗ Delivery</span>
+        </div>
+        <div class="vendor-stars">
+          <span class="stars">★★★★★</span>
+          <span>4.9 · 84 reviews</span>
+        </div>
+        <button class="btn-vendor">Visit Vendor →</button>
+      </div>
+      <!-- Vendor 3 -->
+      <div class="vendor-card reveal reveal-delay-2">
+        <div class="vendor-logo-wrap" style="color:#16a34a">VA</div>
+        <div class="vendor-name">Vatva Automation Systems</div>
+        <div class="vendor-area">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Vatva GIDC, Ahmedabad
+        </div>
+        <div class="vendor-specialty">PLC Programming, HMI Panels, VFD Drives, Servo Systems, Panel Building</div>
+        <div class="vendor-meta">
+          <span class="badge badge-blue">✓ Verified</span>
+          <span class="badge badge-orange">⚡ Premium</span>
+        </div>
+        <div class="vendor-stars">
+          <span class="stars">★★★★☆</span>
+          <span>4.6 · 61 reviews</span>
+        </div>
+        <button class="btn-vendor">Visit Vendor →</button>
+      </div>
+      <!-- Vendor 4 -->
+      <div class="vendor-card reveal reveal-delay-3">
+        <div class="vendor-logo-wrap" style="color:#d97706">SC</div>
+        <div class="vendor-name">Shree CNC Tools</div>
+        <div class="vendor-area">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Kathwada, Ahmedabad
+        </div>
+        <div class="vendor-specialty">Carbide Insert Tools, Milling Cutters, Drills, Thread Taps, Boring Bars</div>
+        <div class="vendor-meta">
+          <span class="badge badge-blue">✓ Verified</span>
+          <span class="badge badge-green">↗ Delivery</span>
+        </div>
+        <div class="vendor-stars">
+          <span class="stars">★★★★★</span>
+          <span>4.7 · 103 reviews</span>
+        </div>
+        <button class="btn-vendor">Visit Vendor →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     WHY CHOOSE US
+============================ -->
+<section id="why" class="section">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin: 0 auto 0;">
+      <div class="section-label">Why Industry Hub</div>
+      <h2 class="section-title reveal">Built for Ahmedabad's<br>Industrial Ecosystem</h2>
+      <p class="section-sub reveal reveal-delay-1" style="margin: 12px auto 0; text-align:center;">Everything a factory, CNC workshop, or maintenance team needs — in one seamless platform.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🏭</div>
+        <div class="why-title">Local Vendor Network</div>
+        <div class="why-desc">500+ verified suppliers across Vatva, Naroda, Odhav, and Kathwada. Source faster without long supply chains.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Fast Industrial Delivery</div>
+        <div class="why-desc">Same-day and next-day delivery within Ahmedabad's GIDC zones. Minimal downtime for your production floor.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">📋</div>
+        <div class="why-title">MOQ + RFQ Support</div>
+        <div class="why-desc">Buy in small MOQs or request bulk quotes. Our RFQ system connects you to the right supplier within hours.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">✅</div>
+        <div class="why-title">Verified Suppliers Only</div>
+        <div class="why-desc">Every vendor is GST-verified, factory-audited, and rated by real buyers. Zero counterfeit risk.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-icon">💼</div>
+        <div class="why-title">True B2B Pricing</div>
+        <div class="why-desc">Exclusive business pricing, credit terms, and volume discounts — no retail markups, no hidden fees.</div>
+      </div>
+      <div class="why-card reveal reveal-delay-5">
+        <div class="why-icon">🔧</div>
+        <div class="why-title">Technical Support</div>
+        <div class="why-desc">Our application engineers help you spec the right product. Drawing review, tolerance consultation, and more.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     STATS SECTION
+============================ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="500">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">Verified Vendors</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="10000">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">Products Listed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="2000">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">RFQs Processed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number"><span class="count" data-target="50">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">Industrial Zones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     RFQ MODAL
+============================ -->
+<div class="modal-overlay" id="rfq-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-title">Request a Quote</div>
+    <div class="modal-sub">Fill in your requirement and our team will respond within 2 hours.</div>
+    <div class="form-row">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" placeholder="e.g. Rajesh Patel">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Company Name</label>
+      <input class="form-input" type="text" placeholder="e.g. Patel Engineering Works">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Mobile Number</label>
+      <input class="form-input" type="tel" placeholder="+91 98765 43210">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Product Requirement</label>
+      <textarea class="form-textarea" placeholder="Describe the industrial parts you need — include material, grade, dimensions if known..."></textarea>
+    </div>
+    <div class="form-row-2">
+      <div class="form-row" style="margin-bottom:0">
+        <label class="form-label">Quantity</label>
+        <input class="form-input" type="text" placeholder="e.g. 50 pcs">
+      </div>
+      <div class="form-row" style="margin-bottom:0">
+        <label class="form-label">Target Delivery</label>
+        <input class="form-input" type="text" placeholder="e.g. 7 days">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:18px">
+      <label class="form-label">Upload Drawing / Spec Sheet <span style="color:var(--ink-4);font-weight:400">(optional)</span></label>
+      <button class="upload-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Click to Upload PDF, DXF, or Image
+      </button>
+    </div>
+    <button class="btn-submit" id="rfq-submit">
+      Submit RFQ Request →
+    </button>
+    <p class="modal-note">🔒 Your data is confidential. We only share with matching verified vendors.</p>
+  </div>
+</div>
+
+<!-- ============================
+     FOOTER
+============================ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:0">
+          <div class="logo-mark"></div>
+          <span class="logo-text">Industry<span>Hub</span></span>
+        </div>
+        <p class="footer-tagline">Ahmedabad's most trusted B2B industrial marketplace. Connecting factories, workshops, and buyers across Gujarat's largest manufacturing corridor.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="LinkedIn">in</a>
+          <a class="social-btn" href="#" title="Twitter">𝕏</a>
+          <a class="social-btn" href="#" title="WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a class="social-btn" href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div>
+        <div class="footer-col-title">Marketplace</div>
+        <div class="footer-links">
+          <a href="#">Browse Products</a>
+          <a href="#">All Categories</a>
+          <a href="#">Vendor Directory</a>
+          <a href="#">Request a Quote</a>
+          <a href="#">Bulk Orders</a>
+          <a href="#">New Arrivals</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Become a Vendor</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <!-- Contact -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-item-icon">📍</span>
+          <span>Industry Hub Pvt. Ltd.<br>Vatva GIDC, Ahmedabad – 382445<br>Gujarat, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-item-icon">📞</span>
+          <span>+91 79 4000 1234</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-item-icon">✉</span>
+          <span>hello@industryhub.in</span>
+        </div>
+        <div style="margin-top:20px">
+          <div class="footer-ind-note">
+            🏭 Serving Ahmedabad's Industrial Corridor
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Industry Hub Pvt. Ltd. All rights reserved.</div>
+      <div class="footer-belt">Privacy Policy · Terms of Service · GST: 24AAAAI0000A1Z0</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">RFQ submitted! Our team will contact you within 2 hours.</span>
+</div>
+
+<!-- ============================
+     JAVASCRIPT
+============================ -->
+<script>
+// ---- Sticky header ----
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ---- Area pills ----
+document.querySelectorAll('.area-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.area-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ---- Product Slider ----
+const track = document.getElementById('products-track');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+let slideIndex = 0;
+const visibleCards = 4;
+const totalCards = track.children.length;
+const maxSlide = totalCards - visibleCards;
+
+function updateSlider() {
+  const cardWidth = track.children[0].offsetWidth + 20;
+  track.style.transform = `translateX(-${slideIndex * cardWidth}px)`;
+  prevBtn.disabled = slideIndex === 0;
+  nextBtn.disabled = slideIndex >= maxSlide;
+}
+prevBtn.addEventListener('click', () => { if (slideIndex > 0) { slideIndex--; updateSlider(); } });
+nextBtn.addEventListener('click', () => { if (slideIndex < maxSlide) { slideIndex++; updateSlider(); } });
+window.addEventListener('resize', updateSlider);
+
+// ---- RFQ Modal ----
+const modal = document.getElementById('rfq-modal');
+const openModalBtns = document.querySelectorAll('#rfq-btn, #rfq-hero-btn, .rfq-trigger');
+const closeModalBtn = document.getElementById('modal-close');
+const submitBtn = document.getElementById('rfq-submit');
+
+function openModal() {
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+openModalBtns.forEach(btn => btn.addEventListener('click', openModal));
+closeModalBtn.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+submitBtn.addEventListener('click', () => {
+  closeModal();
+  showToast('RFQ submitted! Our team will contact you within 2 hours.');
+});
+
+// ---- Toast ----
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ---- Scroll Reveal ----
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ---- Counter Animation ----
+function animateCount(el, target, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      start = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(start).toLocaleString();
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.count').forEach(el => {
+        animateCount(el, parseInt(el.dataset.target));
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+const statsSection = document.getElementById('stats');
+if (statsSection) statsObserver.observe(statsSection);
+
+// ---- Btn feedback for Buy Now ----
+document.querySelectorAll('.btn-buy').forEach(btn => {
+  btn.addEventListener('click', function() {
+    showToast('Added to cart! Login to place your order.');
+  });
+});
+document.querySelectorAll('.btn-vendor').forEach(btn => {
+  btn.addEventListener('click', function() {
+    showToast('Redirecting to vendor profile...');
+  });
+});
+</script>
+</body>
+</html>

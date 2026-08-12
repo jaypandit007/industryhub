@@ -1,0 +1,189 @@
+# ============================================================
+#  IndustryHub — Monorepo .gitignore
+#  Covers: Node.js backend, React/Vite frontend,
+#           Spring Boot backend (future migration)
+# ============================================================
+
+
+# ──────────────────────────────────────────────────────────
+#  ENVIRONMENT & SECRETS  (NEVER commit these)
+# ──────────────────────────────────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+
+# ──────────────────────────────────────────────────────────
+#  NODE.JS / NPM  (frontend & Node backend)
+# ──────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.npmrc
+
+
+# ──────────────────────────────────────────────────────────
+#  VITE / REACT BUILD OUTPUT  (frontend)
+# ──────────────────────────────────────────────────────────
+frontend/industryhub-frontend/dist/
+frontend/industryhub-frontend/.vite/
+frontend/industryhub-frontend/build/
+
+
+# ──────────────────────────────────────────────────────────
+#  TYPESCRIPT
+# ──────────────────────────────────────────────────────────
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+
+# ──────────────────────────────────────────────────────────
+#  SPRING BOOT / MAVEN  (Java backend)
+# ──────────────────────────────────────────────────────────
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Maven wrapper (keep mvnw scripts, ignore downloaded wrapper jar)
+.mvn/wrapper/maven-wrapper.jar
+
+# Maven local repo cache (if inside project)
+.m2/
+
+# Spring Boot DevTools restart trigger
+.restart
+
+
+# ──────────────────────────────────────────────────────────
+#  GRADLE  (if ever used)
+# ──────────────────────────────────────────────────────────
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+
+# ──────────────────────────────────────────────────────────
+#  LOGS
+# ──────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+log/
+
+
+# ──────────────────────────────────────────────────────────
+#  OS FILES
+# ──────────────────────────────────────────────────────────
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+
+# ──────────────────────────────────────────────────────────
+#  IDE & EDITOR FILES
+# ──────────────────────────────────────────────────────────
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# IntelliJ IDEA / WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+nbactions.xml
+.nb-gradle/
+
+# STS (Spring Tool Suite)
+.sts4-cache/
+
+
+# ──────────────────────────────────────────────────────────
+#  TEST COVERAGE & REPORTS
+# ──────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+htmlcov/
+*.lcov
+jacoco.exec
+jacoco/
+surefire-reports/
+
+
+# ──────────────────────────────────────────────────────────
+#  TEMPORARY / CACHE FILES
+# ──────────────────────────────────────────────────────────
+.cache/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+
+# ──────────────────────────────────────────────────────────
+#  DOCKER (if added later)
+# ──────────────────────────────────────────────────────────
+.dockerignore
+
+
+# ──────────────────────────────────────────────────────────
+#  MISC PROJECT FILES (keep prompt doc out of git)
+# ──────────────────────────────────────────────────────────
+SPRING_BOOT_CLAUDE_PROMPT.md
